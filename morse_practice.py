@@ -209,6 +209,54 @@ class MorseCodePractice:
         print(f"Level Complete: {level_score}/{level_attempts} ({level_accuracy:.1f}%)")
         self.display_stats()
 
+    def practice_single_char(self):
+        """Practice converting single characters to morse code - continues until Enter with no input"""
+        chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+
+        level_score = 0
+        level_attempts = 0
+        question_num = 0
+
+        print(f"\nSINGLE CHARACTER DRILL - Text to Morse (Press Enter to exit)\n")
+
+        while True:
+            char = random.choice(chars)
+            correct_morse = self.text_to_morse(char)
+            question_num += 1
+
+            print(f"Q{question_num}. {char}")
+            user_input = input().strip()
+
+            # Check for give up (empty input)
+            if user_input == "":
+                print(f"{correct_morse}")
+                print(f"✗ Gave up\n")
+                self.streak = 0
+                break
+
+            self.total_attempts += 1
+            level_attempts += 1
+
+            if user_input.upper() == correct_morse:
+                self.score += 1
+                level_score += 1
+                self.streak += 1
+                if self.streak > self.best_streak:
+                    self.best_streak = self.streak
+                print(f"✓ CORRECT!")
+                if self.streak >= 3:
+                    print(f"🔥 {self.streak} in a row!")
+                print()
+            else:
+                self.streak = 0
+                print(f"✗ Incorrect. The correct answer is: ")
+                print(f"{correct_morse}\n")
+
+        # Session summary
+        level_accuracy = (level_score / level_attempts * 100) if level_attempts > 0 else 0
+        print(f"Drill Complete: {level_score}/{level_attempts} ({level_accuracy:.1f}%)")
+        self.display_stats()
+
     def custom_mode(self):
         """Allow user to input custom text for conversion"""
         print(f"\n{'='*60}")
@@ -267,13 +315,21 @@ def main():
             practice.display_reference()
 
         elif choice == '2':
-            print("\nSelect difficulty:")
-            print("1. Easy")
-            print("2. Medium")
-            print("3. Hard")
-            diff_choice = input("\nDifficulty (1-3): ").strip()
-            difficulty = {'1': 'easy', '2': 'medium', '3': 'hard'}.get(diff_choice, 'easy')
-            practice.practice_encoding(difficulty)
+            print("\nSelect practice type:")
+            print("1. Single Character")
+            print("2. Word")
+            mode_choice = input("\nPractice type (1-2): ").strip()
+
+            if mode_choice == '1':
+                practice.practice_single_char()
+            else:
+                print("\nSelect difficulty:")
+                print("1. Easy")
+                print("2. Medium")
+                print("3. Hard")
+                diff_choice = input("\nDifficulty (1-3): ").strip()
+                difficulty = {'1': 'easy', '2': 'medium', '3': 'hard'}.get(diff_choice, 'easy')
+                practice.practice_encoding(difficulty)
 
         elif choice == '3':
             print("\nSelect difficulty:")

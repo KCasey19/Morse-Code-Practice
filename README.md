@@ -40,7 +40,7 @@ chmod +x morse_practice.py
 ## Menu Options
 
 1. **View Morse Code Reference** - Display the complete morse code chart
-2. **Practice Encoding** - Convert text to morse code
+2. **Practice Encoding** - Convert text to morse code (single character or word practice)
 3. **Practice Decoding** - Convert morse code to text
 4. **Custom Conversion** - Practice with your own text
 5. **View Statistics** - See your performance metrics
@@ -50,9 +50,18 @@ chmod +x morse_practice.py
 ## Practice Modes
 
 ### Encoding Practice
-You'll be given a word and need to convert it to morse code.
+When you select "Practice Encoding", you can choose between two modes:
 
-**Example:**
+1. **Single Character** - You'll be given a random letter or number and need to convert it to morse code. The drill continues until you press Enter without typing anything.
+2. **Word** - You'll be given a word and need to convert it to morse code (choose Easy, Medium, or Hard level).
+
+**Single Character Example:**
+```
+Q3. M
+Your answer: --
+```
+
+**Word Example:**
 ```
 Convert this word to morse code: HELLO
 Your answer: .... . .-.. .-.. ---
